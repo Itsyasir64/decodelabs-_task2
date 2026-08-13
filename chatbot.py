@@ -4,12 +4,23 @@ DecodeLabs Industrial Training Kit
 Supervised Learning: Building a Classification Model
 """
 
+import sys
+
 import numpy as np
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, classification_report
 import pandas as pd
+
+
+def configure_output_encoding():
+    """Ensure Unicode characters display correctly on Windows terminals."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
 
 class DataClassifier:
     """
@@ -171,6 +182,7 @@ class DataClassifier:
 
 def main():
     """Main entry point for the classification pipeline"""
+    configure_output_encoding()
     try:
         # Create classifier instance
         classifier = DataClassifier(test_size=0.2, random_state=42)
